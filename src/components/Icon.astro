@@ -1,11 +1,10 @@
 ---
-// Phosphor icons (regular weight), inlined so they inherit currentColor.
+// Icons are inlined so they inherit currentColor.
 import arrowRight from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
 import arrowLeft from '@phosphor-icons/core/assets/regular/arrow-left.svg?raw';
 import pause from '@phosphor-icons/core/assets/regular/pause.svg?raw';
 import play from '@phosphor-icons/core/assets/regular/play.svg?raw';
 import instagram from '@phosphor-icons/core/assets/regular/instagram-logo.svg?raw';
-import link from '@phosphor-icons/core/assets/regular/link-simple.svg?raw';
 import xLogo from '@phosphor-icons/core/assets/regular/x-logo.svg?raw';
 import linkedin from '@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw';
 import envelope from '@phosphor-icons/core/assets/regular/envelope-simple.svg?raw';
@@ -14,13 +13,18 @@ import videoCamera from '@phosphor-icons/core/assets/regular/video-camera.svg?ra
 import list from '@phosphor-icons/core/assets/regular/list.svg?raw';
 import close from '@phosphor-icons/core/assets/regular/x.svg?raw';
 
+// https://github.com/simple-icons/simple-icons/blob/develop/icons/linktree.svg
+const linktree = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+  <path d="m13.73635 5.85251 4.00467-4.11665 2.3248 2.3808-4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766-2.3248 2.3338L12.0005 12.099l-5.74052 5.76852-2.3248-2.3248 4.22864-4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248-2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z"/>
+</svg>`;
+
 const ICONS = {
   'arrow-right': arrowRight,
   'arrow-left': arrowLeft,
   pause,
   play,
   instagram,
-  link,
+  linktree,
   x: xLogo,
   linkedin,
   envelope,
