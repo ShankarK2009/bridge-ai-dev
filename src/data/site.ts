@@ -4,6 +4,7 @@ export const SITE = {
   url: new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/$/, ''),
   email: 'bridgeaide@gmail.com',
   instagram: 'https://www.instagram.com/bridgeaide/',
+  linktree: 'https://linktr.ee/BRIDGEAIDE',
   subscribeFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfAPF2xMgBf0wekKk6zTkWojvteuvM-_49Ko8Uf-Y0kSHL4GQ/viewform',
 };
 
