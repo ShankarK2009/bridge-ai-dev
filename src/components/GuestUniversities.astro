@@ -2,6 +2,12 @@
 import Icon from './Icon.astro';
 import { withBase } from '../data/site';
 
+interface Props {
+  featured?: boolean;
+}
+
+const { featured = false } = Astro.props;
+
 const universities = [
   { logo: 'carnegie-mellon', name: 'Carnegie Mellon University' },
   { logo: 'princeton', name: 'Princeton University' },
@@ -14,29 +20,37 @@ const universities = [
 ];
 ---
 
-<section class="section container" aria-labelledby="guest-universities-title" aria-roledescription="carousel" data-university-carousel>
-  <div class="guest-universities__header">
-    <h2 id="guest-universities-title">Where Our Guest Professors Are From</h2>
-    <div class="guest-universities__controls" data-university-controls hidden>
-      <button class="btn guest-universities__playback" type="button" aria-label="Play university logo scrolling" aria-controls="guest-universities-logos" data-university-playback>
-        <span class="guest-universities__play"><Icon name="play" /> Play</span>
-        <span class="guest-universities__pause"><Icon name="pause" /> Pause</span>
-      </button>
-      <button class="btn" type="button" aria-label="Previous university" aria-controls="guest-universities-logos" data-university-previous>
-        <Icon name="arrow-left" />
-      </button>
-      <button class="btn" type="button" aria-label="Next university" aria-controls="guest-universities-logos" data-university-next>
-        <Icon name="arrow-right" />
-      </button>
+<section
+  class:list={['section container', { 'guest-universities--featured': featured }]}
+  aria-labelledby="guest-universities-title"
+  aria-roledescription="carousel"
+  data-university-carousel
+  data-university-autoplay={!featured ? '' : undefined}
+>
+  <div class="guest-universities__frame">
+    <div class="guest-universities__header">
+      <h2 id="guest-universities-title">Where Our Guest Professors Are From</h2>
+      <div class="guest-universities__controls" data-university-controls hidden>
+        <button class="btn guest-universities__playback" type="button" aria-label="Play university logo scrolling" aria-controls="guest-universities-logos" data-university-playback>
+          <span class="guest-universities__play"><Icon name="play" /> Play</span>
+          <span class="guest-universities__pause"><Icon name="pause" /> Pause</span>
+        </button>
+        <button class="btn" type="button" aria-label="Previous university" aria-controls="guest-universities-logos" data-university-previous>
+          <Icon name="arrow-left" />
+        </button>
+        <button class="btn" type="button" aria-label="Next university" aria-controls="guest-universities-logos" data-university-next>
+          <Icon name="arrow-right" />
+        </button>
+      </div>
     </div>
+    <ul id="guest-universities-logos" class="guest-universities__track" role="list" aria-label="University logos" tabindex="0">
+      {universities.map(({ logo, name, compact }) => (
+        <li class:list={['guest-universities__slide', { 'guest-universities__slide--compact': compact }]}>
+          <img src={withBase(`/images/universities/${logo}.webp`)} alt={name} loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
   </div>
-  <ul id="guest-universities-logos" class="guest-universities__track" role="list" aria-label="University logos" tabindex="0">
-    {universities.map(({ logo, name, compact }) => (
-      <li class:list={['guest-universities__slide', { 'guest-universities__slide--compact': compact }]}>
-        <img src={withBase(`/images/universities/${logo}.webp`)} alt={name} loading="lazy" decoding="async" />
-      </li>
-    ))}
-  </ul>
 </section>
 
 <script>
@@ -141,29 +155,54 @@ const universities = [
     motion.addEventListener('change', () => {
       if (motion.matches) setPlaying(false);
     });
-    setPlaying(!motion.matches);
+    setPlaying(carousel.hasAttribute('data-university-autoplay') && !motion.matches);
     controls.hidden = false;
   }
 </script>
 
 <style>
+  .guest-universities--featured {
+    padding-top: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+
+  .guest-universities__frame {
+    border: 1.5px solid var(--ink);
+  }
+
   .guest-universities__header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: end;
+    align-items: center;
     gap: var(--space-4);
-    margin-bottom: var(--space-5);
+    padding: var(--space-4) clamp(var(--space-4), 2.5vw, var(--space-6));
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--paper-2);
   }
 
   .guest-universities__header > h2 {
-    font-size: clamp(2.5rem, 1.9rem + 1.8vw, 3.5rem);
+    flex: 1 1 19rem;
+    min-width: 0;
+    font-size: clamp(1.875rem, 1.55rem + 1.2vw, 2.75rem);
   }
 
   .guest-universities__controls:not([hidden]) {
     display: flex;
-    gap: var(--space-2);
     margin-inline-start: auto;
+    border: 1px solid var(--ink);
+  }
+
+  .guest-universities__controls .btn {
+    border: 0;
+  }
+
+  .guest-universities__controls .btn + .btn {
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .guest-universities__controls .btn:focus-visible {
+    outline-color: var(--btn-fg);
+    outline-offset: -4px;
   }
 
   .guest-universities__controls .btn:not(.guest-universities__playback) {
@@ -172,8 +211,9 @@ const universities = [
   }
 
   .guest-universities__playback {
-    width: 7rem;
+    width: 5.5rem;
     padding-inline: 0;
+    font-size: 1rem;
   }
 
   .guest-universities__playback span {
@@ -203,8 +243,7 @@ const universities = [
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--rule);
+    background: #fff;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
@@ -214,12 +253,16 @@ const universities = [
     scrollbar-width: none;
   }
 
+  .guest-universities__track:focus-visible {
+    outline-color: #0f2f55;
+    outline-offset: -4px;
+  }
+
   .guest-universities__slide {
     display: grid;
     place-items: center;
-    min-height: clamp(8rem, 6.5rem + 3vw, 10rem);
-    padding: var(--space-5) clamp(var(--space-4), 3vw, var(--space-6));
-    background: #fff;
+    min-height: clamp(6rem, 5.5rem + 2.5vw, 8rem);
+    padding: var(--space-4) clamp(var(--space-4), 2vw, var(--space-6));
     border-inline-end: 1px solid #d5dfeb;
   }
 
