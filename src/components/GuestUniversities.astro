@@ -15,10 +15,7 @@ const universities = [
 
 <section class="section container" aria-labelledby="guest-universities-title" aria-roledescription="carousel" data-university-carousel>
   <div class="guest-universities__header">
-    <div class="guest-universities__intro">
-      <h2 id="guest-universities-title">Where Our Guest Professors Teach</h2>
-      <p>Bridge AIDE has hosted professors from these universities or plans to welcome them at future events.</p>
-    </div>
+    <h2 id="guest-universities-title">Where Our Guest Professors Are From</h2>
     <div class="guest-universities__controls" data-university-controls hidden>
       <button class="btn guest-universities__playback" type="button" aria-label="Play university logo scrolling" aria-controls="guest-universities-logos" data-university-playback>
         <span class="guest-universities__play"><Icon name="play" /> Play</span>
@@ -158,13 +155,8 @@ const universities = [
     margin-bottom: var(--space-5);
   }
 
-  .guest-universities__intro h2 {
+  .guest-universities__header > h2 {
     font-size: clamp(2.5rem, 1.9rem + 1.8vw, 3.5rem);
-  }
-
-  .guest-universities__intro p {
-    margin-top: var(--space-4);
-    color: var(--ink-2);
   }
 
   .guest-universities__controls:not([hidden]) {
