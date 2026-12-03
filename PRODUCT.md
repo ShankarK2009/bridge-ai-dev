@@ -35,7 +35,7 @@ Students teach students both how AI is built (NumPy, backpropagation, model trai
 
 ## Capabilities and Constraints
 
-- Pages (slugs must be preserved for SEO): `/`, `/about`, `/projects`, `/events`, `/event-details/<slug>` (4 recaps), `/team`, `/privacy-policy`, `/accessibility`.
+- Pages (slugs must be preserved for SEO): `/`, `/about`, `/projects`, `/team`, `/privacy-policy`, `/accessibility`. The Events page and its recap pages were removed; their photos now appear on Home and Projects.
 - No upcoming events at capture time; four past workshops with dates, locations, descriptions, and photos.
 - Applying for 501(c)(3) status; EIN not yet available. Must not claim nonprofit status as granted.
 - Mailing-list provider after leaving Wix is undecided: the form needs a configurable endpoint.

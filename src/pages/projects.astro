@@ -27,15 +27,16 @@ import SubscribeSection from '../components/SubscribeSection.astro';
 
     <div class="work__grid">
       <article class="cell cell--workshops" aria-labelledby="p-workshops">
-        <a class="cell__media" href={withBase('/events')} aria-label="Explore workshop events">
+        <figure class="cell__media">
           <Print
             src="/images/events/numpy-cover"
-            alt=""
+            alt="A student presents a slide titled “How to convert a numpy array into a tensor” at a library workshop."
             widths={[800, 1600]}
             sizes="(min-width: 960px) 55vw, 92vw"
             ratio="3 / 2"
           />
-        </a>
+          <figcaption class="annot print-caption cell__caption">Intro to NumPy. Aspen Drive Library, Apr 2025.</figcaption>
+        </figure>
         <div class="cell__body">
           <h2 id="p-workshops" class="cell__title">Workshops: Code Meets Conscience</h2>
           <p>
@@ -48,6 +49,19 @@ import SubscribeSection from '../components/SubscribeSection.astro';
       </article>
 
       <article class="cell cell--speakers" aria-labelledby="p-speakers">
+        <figure class="cell__media">
+          <Print
+            src="/images/events/code4change-cover"
+            alt="UC Berkeley Professor Serina Chang presents her research on human interaction in AI evaluation and training."
+            widths={[800, 1600]}
+            sizes="(min-width: 960px) 38vw, 92vw"
+            ratio="16 / 9"
+            position="left center"
+          />
+          <figcaption class="annot print-caption cell__caption">
+            Professor Serina Chang, UC Berkeley. Virtual workshop, Sep 2026.
+          </figcaption>
+        </figure>
         <div class="cell__body">
           <h2 id="p-speakers" class="cell__title">Speakers: Real Voices, Real Impact</h2>
           <p>
@@ -92,8 +106,8 @@ import SubscribeSection from '../components/SubscribeSection.astro';
       Join our community of student leaders working to make AI more ethical, inclusive, and accountable.
     </p>
     <div class="btn-row">
-      <a class="btn" href={withBase('/events')}>Join an event <Icon name="arrow-right" /></a>
-      <a class="btn" href="#subscribe">Get updates</a>
+      <a class="btn" href="#subscribe">Get updates <Icon name="arrow-right" /></a>
+      <a class="btn" href={withBase('/team')}>Meet the team</a>
     </div>
   </section>
 
@@ -142,8 +156,13 @@ import SubscribeSection from '../components/SubscribeSection.astro';
   }
 
   .cell__media {
-    display: block;
+    margin: 0;
     border-bottom: 2px solid var(--ink);
+  }
+
+  .cell__caption {
+    margin: 0;
+    padding: var(--space-3) clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
   }
 
   .cell__body {

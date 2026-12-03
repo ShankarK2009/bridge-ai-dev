@@ -17,7 +17,6 @@ export const withBase = (path: string) =>
 export const NAV = [
   { href: '/#about', label: 'About' },
   { href: '/projects', label: 'Projects' },
-  { href: '/events', label: 'Events' },
   { href: '/team', label: 'Team' },
 ];
 
