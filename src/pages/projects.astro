@@ -72,20 +72,6 @@ import SubscribeSection from '../components/SubscribeSection.astro';
           </p>
         </div>
       </article>
-
-      <article class="cell cell--hack proposed" aria-labelledby="p-hack">
-        <div class="cell__body">
-          <div class="cell__top">
-            <span class="stamp">Proposed</span>
-          </div>
-          <h2 id="p-hack" class="cell__title">Hackathons: Still Taking Shape</h2>
-          <p>
-            While not a current focus, we are exploring how hackathons could support ethical innovation and inclusion.
-            Instead of fast-paced coding sprints, we envision events where ethics, empathy, and real-world impact lead
-            the design process.
-          </p>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -204,24 +190,6 @@ import SubscribeSection from '../components/SubscribeSection.astro';
 
     .cell--policy {
       grid-column: 8 / -1;
-    }
-
-    .cell--hack {
-      grid-column: 1 / -1;
-    }
-
-    .cell--hack .cell__body {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      column-gap: var(--col-gap);
-      align-items: start;
-    }
-
-    .cell--hack .cell__top {
-      grid-column: 1 / -1;
-    }
-
-    .cell--hack p {
-      max-width: 52ch;
     }
   }
 
