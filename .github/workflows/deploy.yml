@@ -1,4 +1,4 @@
-# Builds and publishes on pushes to main and daily to refresh event dates.
+# Builds and publishes on pushes to main.
 # One-time setup: repo Settings > Pages > Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
@@ -6,8 +6,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 6 * * *'
 
 permissions:
   contents: read
