@@ -5,7 +5,6 @@ import GuestUniversities from '../components/GuestUniversities.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import Print from '../components/Print.astro';
 import Icon from '../components/Icon.astro';
-import { UPCOMING_EVENTS } from '../data/events';
 import { SITE, withBase } from '../data/site';
 
 const WORKSHOP_PHOTOS = [
@@ -45,7 +44,6 @@ const WORKSHOP_PHOTOS = [
     date: 'Sep 2026',
   },
 ];
-const lastOpenEvent = UPCOMING_EVENTS.filter((event) => event.registrationUrl).at(-1);
 
 const organization = {
   '@context': 'https://schema.org',
@@ -79,13 +77,8 @@ const organization = {
         future of responsible AI development.
       </p>
       <div class="btn-row hero__actions">
-        <a class="btn" href={withBase('/events')}>
-          <span id="home-events-label" data-event-start={lastOpenEvent?.start}>
-            {lastOpenEvent ? 'Register for an event' : 'Explore events'}
-          </span>
-          <Icon name="arrow-right" />
-        </a>
-        <a class="btn" href={withBase('/projects')}>Explore projects</a>
+        <a class="btn" href={withBase('/projects')}>Explore projects <Icon name="arrow-right" /></a>
+        <a class="btn" href={withBase('/team')}>Meet the team</a>
       </div>
 
       <div class="hero__drawing">
@@ -191,8 +184,7 @@ const organization = {
           </li>
         </ul>
         <p class="lead involve__lead">
-          We want to connect with you. Sign up for our mailing list to stay in the loop or join one of our upcoming
-          events. You can also find us on <a href={SITE.linktree}>Linktree</a>.
+          We want to connect with you. Sign up for our mailing list to stay in the loop. You can also find us on <a href={SITE.linktree}>Linktree</a>.
           Bridge AIDE is where youth leadership meets tech accountability through AI ethics education.
         </p>
       </div>
@@ -203,17 +195,6 @@ const organization = {
   </section>
 </Base>
 
-<script>
-  import { onEventStart } from '../scripts/on-event-start';
-
-  const label = document.getElementById('home-events-label');
-  const start = label?.dataset.eventStart;
-  if (label && start) {
-    onEventStart(start, () => {
-      label.textContent = 'Explore events';
-    });
-  }
-</script>
 
 <style>
   /* ---------- Hero sheet ---------- */

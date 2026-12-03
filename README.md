@@ -11,14 +11,12 @@ The design treats the site as an engineering drawing set for a bridge between AI
 | `/` | `src/pages/index.astro` |
 | `/about` | `src/pages/about.astro` |
 | `/projects` | `src/pages/projects.astro` |
-| `/events` | `src/pages/events.astro` |
-| `/event-details/<slug>` (4 workshop recaps) | `src/pages/event-details/[slug].astro` + `src/data/events.ts` |
 | `/team` | `src/pages/team.astro` + `src/data/team.ts` |
 | `/privacy-policy` | `src/pages/privacy-policy.astro` |
 | `/accessibility` | `src/pages/accessibility.astro` |
 | Custom error page | `src/pages/404.astro` |
 
-The existing page paths are retained, including the original `workshop-understanding-backpropogation` slug. Astro generates a sitemap at `/sitemap-index.xml`; `src/pages/robots.txt.ts` supplies the crawler configuration. Canonical URLs, social previews, and the sitemap use the deployed site's address. GitHub Pages prefixes the routes above with `/bridge-ai-dev` until a custom domain is configured.
+Astro generates a sitemap at `/sitemap-index.xml`; `src/pages/robots.txt.ts` supplies the crawler configuration. Canonical URLs, social previews, and the sitemap use the deployed site's address. GitHub Pages prefixes the routes above with `/bridge-ai-dev` until a custom domain is configured.
 
 ## Run it locally
 
@@ -54,12 +52,12 @@ Use the local URL printed by the preview command. The available npm scripts are 
 
 ## Editing content
 
-- **Events:** add or edit entries in `src/data/events.ts`. Add events to `EVENTS` with an ISO `start` time including its UTC offset and a public `registrationUrl` when registration is available. Each build derives upcoming events (soonest first) and past events (newest first) from `start`; registration closes once the start time is reached. Photos go in `public/images/events/` as `name-800.webp` and `name-1600.webp`. Each cover also needs a `name-share.jpg` for social previews.
+- **Workshop photos:** the homepage strip is the `WORKSHOP_PHOTOS` list in `src/pages/index.astro`. Photos go in `public/images/events/` as `name-800.webp` and `name-1600.webp`.
 - **Team:** edit `src/data/team.ts`. Portraits go in `public/images/team/` as `name-320.webp` and `name-640.webp`, cropped 4:5 around the face.
 - **Photo rendering:** use `src/components/Print.astro` for responsive sources, cropping, alt text, and loading priority. Photos retain their original colours in both themes.
 - **Navigation, email, social links:** `src/data/site.ts`.
 - **Colours, type, and spacing** are design tokens at the top of `src/styles/global.css`.
-- **Page copy:** edit the corresponding file in `src/pages/`. Event detail pages are generated from `EVENTS`.
+- **Page copy:** edit the corresponding file in `src/pages/`.
 - **Domain:** the GitHub Pages workflow reads the domain and base path from the repository's Pages settings. For other hosts, set `PAGES_SITE` to the site origin and `PAGES_BASE` to its path prefix (or `/`). Without those variables, builds use `https://www.bridgeaide.org` at `/`.
 
 ## Mailing-list sign-ups
@@ -87,7 +85,7 @@ PAGES_SITE=https://shankark2009.github.io PAGES_BASE=/bridge-ai-dev npm run prev
 
 ### Other hosts
 
-For a static host, use build command `npm run build` and output directory `dist`. Configure Node.js to satisfy `package.json`. The build uses `.html` files with extensionless navigation links; verify direct visits to `/about` and `/event-details/workshop-intro-to-numpy` on the chosen host, along with its handling of `404.html`.
+For a static host, use build command `npm run build` and output directory `dist`. Configure Node.js to satisfy `package.json`. The build uses `.html` files with extensionless navigation links; verify direct visits to `/about` and `/team` on the chosen host, along with its handling of `404.html`.
 
 ## Moving the domain off Wix
 
