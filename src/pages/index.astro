@@ -4,6 +4,7 @@ import BridgeElevation from '../components/BridgeElevation.astro';
 import GuestUniversities from '../components/GuestUniversities.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import Print from '../components/Print.astro';
+import ValueLegend from '../components/ValueLegend.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, withBase } from '../data/site';
 
@@ -95,8 +96,8 @@ const organization = {
 
   <GuestUniversities featured />
 
-  <!-- Mission -->
-  <section class="section container mission" aria-labelledby="mission-title">
+  <!-- Mission: the About link in the nav lands here -->
+  <section class="section container mission" id="about" aria-labelledby="mission-title">
     <div class="grid">
       <div class="mission__text">
         <h2 id="mission-title">Our Mission</h2>
@@ -110,6 +111,10 @@ const organization = {
           Our work centers around making inclusive AI education accessible to diverse youth, especially those who
           haven’t historically had a seat at the table in tech. We want every student to feel empowered to ask big
           questions, challenge biases, and lead.
+        </p>
+        <p class="mission__body">
+          We are coders, policy nerds, question-askers, and future-builders tired of waiting for a more ethical tech
+          future, so we’re building it ourselves.
         </p>
       </div>
       <figure class="mission__figure">
@@ -125,6 +130,28 @@ const organization = {
           Introduction to Responsible AI. Ela Area Public Library, Feb 02, 2025.
         </figcaption>
       </figure>
+    </div>
+
+    <div class="mission__values">
+      <h3 class="mission__values-title">Our Values</h3>
+      <ValueLegend
+        items={[
+          { title: 'Access', text: 'We reach students across skill levels, backgrounds, and geographies' },
+          { title: 'Ethics', text: 'Our work centers justice, inclusion, and public accountability' },
+          {
+            title: 'Youth-Led',
+            text: 'Students don’t just participate; we lead the charge for AI equity and inclusion',
+          },
+        ]}
+      />
+    </div>
+
+    <div class="mission__status proposed">
+      <span class="stamp">In progress</span>
+      <p>
+        We’re becoming a 501(c)(3) nonprofit. Our EIN and related documents will be shared as soon as registration is
+        complete.
+      </p>
     </div>
   </section>
 
@@ -314,6 +341,35 @@ const organization = {
 
   .mission__figure {
     margin: 0;
+  }
+
+  .mission__values {
+    margin-top: var(--section);
+  }
+
+  .mission__values-title {
+    margin-bottom: var(--space-6);
+    font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.75rem);
+    font-weight: 800;
+    line-height: 0.98;
+  }
+
+  .mission__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-7);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .mission__status .stamp {
+    white-space: normal;
+  }
+
+  .mission__status p {
+    flex: 1 1 24rem;
+    color: var(--ink-2);
   }
 
   @media (min-width: 960px) {

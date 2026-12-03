@@ -9,7 +9,7 @@ The design treats the site as an engineering drawing set for a bridge between AI
 | URL | Source |
 | --- | --- |
 | `/` | `src/pages/index.astro` |
-| `/about` | `src/pages/about.astro` |
+| `/about` | Redirects to the homepage mission section (`/#about`), set in `astro.config.mjs` |
 | `/projects` | `src/pages/projects.astro` |
 | `/team` | `src/pages/team.astro` + `src/data/team.ts` |
 | `/privacy-policy` | `src/pages/privacy-policy.astro` |
