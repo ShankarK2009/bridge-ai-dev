@@ -5,10 +5,46 @@ import GuestUniversities from '../components/GuestUniversities.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import Print from '../components/Print.astro';
 import Icon from '../components/Icon.astro';
-import { PAST_EVENTS, UPCOMING_EVENTS } from '../data/events';
+import { UPCOMING_EVENTS } from '../data/events';
 import { SITE, withBase } from '../data/site';
 
-const chronological = [...PAST_EVENTS].reverse();
+const WORKSHOP_PHOTOS = [
+  {
+    src: '/images/events/rai-cover',
+    alt: 'A student presents a slide titled “Ethical Principles in Action” to peers around a conference table.',
+    title: 'Introduction to Responsible AI',
+    place: 'Ela Area Public Library',
+    date: 'Feb 2025',
+  },
+  {
+    src: '/images/events/bias-cover',
+    alt: 'Students on a video call above a shared slide titled “What is a Tensor?” with example code.',
+    title: 'Bias in Algorithms',
+    place: 'Virtual',
+    date: 'Feb 2025',
+  },
+  {
+    src: '/images/events/backprop-cover',
+    alt: 'A video call grid of students above a slide titled “Step 3 (Backpropagation)” showing the chain rule.',
+    title: 'Understanding Backpropagation',
+    place: 'Virtual',
+    date: 'Mar 2025',
+  },
+  {
+    src: '/images/events/numpy-3',
+    alt: 'A presenter points to code examples on screen while a student listens, with library shelves behind.',
+    title: 'Intro to NumPy',
+    place: 'Aspen Drive Library',
+    date: 'Apr 2025',
+  },
+  {
+    src: '/images/events/code4change-discussion',
+    alt: 'Professor Serina Chang and workshop participants join a virtual discussion.',
+    title: 'AI with Professor Serina Chang',
+    place: 'Virtual',
+    date: 'Sep 2026',
+  },
+];
 const lastOpenEvent = UPCOMING_EVENTS.filter((event) => event.registrationUrl).at(-1);
 
 const organization = {
@@ -84,16 +120,14 @@ const organization = {
         </p>
       </div>
       <figure class="mission__figure">
-        <a href={withBase('/event-details/workshop-introduction-to-responsible-ai')} class="mission__link">
-          <Print
-            src="/images/events/rai-1"
-            alt="Students at the Ela Area Public Library listen to a presentation titled “Ethical Principles in Action.”"
-            widths={[800, 1600]}
-            sizes="(min-width: 960px) 34vw, 92vw"
-            ratio="4 / 5"
-            position="40% center"
-          />
-        </a>
+        <Print
+          src="/images/events/rai-1"
+          alt="Students at the Ela Area Public Library listen to a presentation titled “Ethical Principles in Action.”"
+          widths={[800, 1600]}
+          sizes="(min-width: 960px) 34vw, 92vw"
+          ratio="4 / 5"
+          position="40% center"
+        />
         <figcaption class="annot print-caption">
           Introduction to Responsible AI. Ela Area Public Library, Feb 02, 2025.
         </figcaption>
@@ -101,37 +135,35 @@ const organization = {
     </div>
   </section>
 
-  <!-- Past workshops on a chain dimension -->
+  <!-- Workshop photos on a chain dimension -->
   <section class="section band workshops" aria-labelledby="ws-title">
     <div class="container">
       <div class="workshops__head">
-        <h2 id="ws-title">Past Workshops</h2>
-        <a class="arrow-link" href={withBase('/events')}>All events <Icon name="arrow-right" /></a>
+        <h2 id="ws-title">Inside Our Workshops</h2>
+        <a class="arrow-link" href={withBase('/projects')}>Explore projects <Icon name="arrow-right" /></a>
       </div>
       <ol class="workshops__list" data-draw-group>
         {
-          chronological.map((event) => (
+          WORKSHOP_PHOTOS.map((photo) => (
             <li class="ws">
               <div class="dim dim--ext ws__dim" aria-hidden="true">
                 <span class="dim__line" data-draw="center" />
-                <span class="dim__label annot is-strong">{event.dateLabel}</span>
+                <span class="dim__label annot is-strong">{photo.date}</span>
                 <span class="dim__line" data-draw="center" />
               </div>
-              <a class="ws__link" href={withBase(`/event-details/${event.slug}`)}>
+              <figure class="ws__figure">
                 <Print
-                  src={event.cover.src}
-                  alt=""
+                  src={photo.src}
+                  alt={photo.alt}
                   widths={[800]}
-                  sizes="(min-width: 960px) 24vw, 78vw"
+                  sizes="(min-width: 960px) 19vw, 78vw"
                   ratio="4 / 3"
                 />
-                <span class="ws__meta annot">
-                  <time datetime={event.start}>{event.dateLabel}</time>
-                  <span aria-hidden="true"> / </span>
-                  {event.venue ?? 'Virtual'}
-                </span>
-                <span class="ws__title">{event.shortTitle}</span>
-              </a>
+                <figcaption class="ws__caption">
+                  <span class="ws__meta annot">{photo.place}</span>
+                  <span class="ws__title">{photo.title}</span>
+                </figcaption>
+              </figure>
             </li>
           ))
         }
@@ -303,10 +335,6 @@ const organization = {
     margin: 0;
   }
 
-  .mission__link {
-    display: block;
-  }
-
   @media (min-width: 960px) {
     .mission__text {
       grid-column: 1 / span 7;
@@ -353,10 +381,15 @@ const organization = {
     margin-bottom: var(--space-4);
   }
 
-  .ws__link {
+  .ws__figure {
     display: grid;
     gap: var(--space-3);
-    text-decoration: none;
+    margin: 0;
+  }
+
+  .ws__caption {
+    display: grid;
+    gap: var(--space-3);
   }
 
   .ws__meta {
@@ -372,22 +405,16 @@ const organization = {
     text-wrap: balance;
   }
 
-  .ws__link:hover .ws__title {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
-  }
-
   @media (min-width: 960px) {
     .workshops__list {
       grid-auto-flow: row;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       margin: 0;
       padding: 0;
       overflow: visible;
     }
 
-    /* One continuous chain dimension across the four columns. */
+    /* One continuous chain dimension across the five columns. */
     .ws__dim {
       margin-inline: calc(var(--col-gap) / -2);
       padding-inline: calc(var(--col-gap) / 2);
