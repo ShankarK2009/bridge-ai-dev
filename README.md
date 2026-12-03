@@ -1,6 +1,6 @@
 # Bridge AIDE website
 
-The website for **Bridge AI Development and Ethics (Bridge AIDE)**, a student-led organization advancing AI ethics education. Built with Astro and TypeScript, it is a static replacement for the Wix site at [bridgeaide.org](https://www.bridgeaide.org), preserving the existing public page routes and workshop recaps.
+The website for **Bridge AI Development and Ethics (Bridge AIDE)**, a student-led organization advancing AI ethics education. Built with Astro and TypeScript, it is a static replacement for the Wix site at [bridgeaide.org](https://www.bridgeaide.org), preserving the existing public page routes.
 
 The design treats the site as an engineering drawing set for a bridge between AI development and ethics. Pages are drawing sheets. Photos show their original colours at all times, with no tint or hover-to-reveal effect. Visitors can switch between two print processes: **Blueprint** (dark) and **Whiteprint** (light). The site follows the system colour preference until a visitor chooses a theme, then saves that choice in local storage. Fonts and images are served locally, and animations respect reduced-motion preferences.
 
@@ -43,7 +43,7 @@ Use the local URL printed by the preview command. The available npm scripts are 
 | `src/pages/` | Page content and routes |
 | `src/layouts/Base.astro` | Shared page shell, metadata, fonts, and theme initialization |
 | `src/components/` | Navigation, footer, forms, and reusable drawing-sheet elements |
-| `src/data/` | Site links, events, and team members |
+| `src/data/` | Site links and team members |
 | `src/styles/global.css` | Design tokens, themes, and shared styles |
 | `public/` | Images, icons, and custom domain file |
 | `astro.config.mjs` | Site URL, sitemap integration, and static output settings |
@@ -70,7 +70,7 @@ To replace the form, update `subscribeFormUrl` in `src/data/site.ts` with the fu
 
 ### GitHub Pages (workflow included)
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push to `main` and daily at 06:17 UTC to refresh event listings. With JavaScript enabled, the site hides sign-up links and removes events from Upcoming at their start time. The Past Events archive and the experience with JavaScript disabled use the last successful build. The workflow also supports a manual run through **Actions → Deploy to GitHub Pages → Run workflow**. A push to another branch does not automatically deploy.
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`. The workflow also supports a manual run through **Actions → Deploy to GitHub Pages → Run workflow**. A push to another branch does not automatically deploy.
 
 1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Push to `main`. The workflow reads the site's origin and base path using `actions/configure-pages`, then builds links, assets, metadata, and crawler files for that address. With the current settings, the site is served at [shankark2009.github.io/bridge-ai-dev/](https://shankark2009.github.io/bridge-ai-dev/).
