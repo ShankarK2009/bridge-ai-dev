@@ -1,6 +1,6 @@
 # Bridge AIDE website
 
-The website for **Bridge AI Development and Ethics (Bridge AIDE)**, a student-led organization advancing AI ethics education. Built with Astro and TypeScript, it is a static replacement for the Wix site at [bridgeaide.org](https://www.bridgeaide.org), preserving the existing public page routes and workshop recaps.
+The website for **Bridge AI Development and Ethics (Bridge AIDE)**, a student-led organization advancing AI ethics education. Built with Astro and TypeScript, it is a static replacement for the Wix site at [bridgeaide.org](https://www.bridgeaide.org), preserving the existing public page routes.
 
 The design treats the site as an engineering drawing set for a bridge between AI development and ethics. Pages are drawing sheets. Photos show their original colours at all times, with no tint or hover-to-reveal effect. Visitors can switch between two print processes: **Blueprint** (dark) and **Whiteprint** (light). The site follows the system colour preference until a visitor chooses a theme, then saves that choice in local storage. Fonts and images are served locally, and animations respect reduced-motion preferences.
 
@@ -11,14 +11,12 @@ The design treats the site as an engineering drawing set for a bridge between AI
 | `/` | `src/pages/index.astro` |
 | `/about` | `src/pages/about.astro` |
 | `/projects` | `src/pages/projects.astro` |
-| `/events` | `src/pages/events.astro` |
-| `/event-details/<slug>` (4 workshop recaps) | `src/pages/event-details/[slug].astro` + `src/data/events.ts` |
 | `/team` | `src/pages/team.astro` + `src/data/team.ts` |
 | `/privacy-policy` | `src/pages/privacy-policy.astro` |
 | `/accessibility` | `src/pages/accessibility.astro` |
 | Custom error page | `src/pages/404.astro` |
 
-The existing page paths are retained, including the original `workshop-understanding-backpropogation` slug. Astro generates a sitemap at `/sitemap-index.xml`; `src/pages/robots.txt.ts` supplies the crawler configuration. Canonical URLs, social previews, and the sitemap use the deployed site's address. GitHub Pages prefixes the routes above with `/bridge-ai-dev` until a custom domain is configured.
+Astro generates a sitemap at `/sitemap-index.xml`; `src/pages/robots.txt.ts` supplies the crawler configuration. Canonical URLs, social previews, and the sitemap use the deployed site's address. GitHub Pages prefixes the routes above with `/bridge-ai-dev` until a custom domain is configured.
 
 ## Run it locally
 
@@ -45,7 +43,7 @@ Use the local URL printed by the preview command. The available npm scripts are 
 | `src/pages/` | Page content and routes |
 | `src/layouts/Base.astro` | Shared page shell, metadata, fonts, and theme initialization |
 | `src/components/` | Navigation, footer, forms, and reusable drawing-sheet elements |
-| `src/data/` | Site links, events, and team members |
+| `src/data/` | Site links and team members |
 | `src/styles/global.css` | Design tokens, themes, and shared styles |
 | `public/` | Images, icons, and custom domain file |
 | `astro.config.mjs` | Site URL, sitemap integration, and static output settings |
@@ -54,12 +52,12 @@ Use the local URL printed by the preview command. The available npm scripts are 
 
 ## Editing content
 
-- **Events:** add or edit entries in `src/data/events.ts`. Add events to `EVENTS` with an ISO `start` time including its UTC offset and a public `registrationUrl` when registration is available. Each build derives upcoming events (soonest first) and past events (newest first) from `start`; registration closes once the start time is reached. Photos go in `public/images/events/` as `name-800.webp` and `name-1600.webp`. Each cover also needs a `name-share.jpg` for social previews.
+- **Workshop photos:** the homepage strip is the `WORKSHOP_PHOTOS` list in `src/pages/index.astro`. Photos go in `public/images/events/` as `name-800.webp` and `name-1600.webp`.
 - **Team:** edit `src/data/team.ts`. Portraits go in `public/images/team/` as `name-320.webp` and `name-640.webp`, cropped 4:5 around the face.
 - **Photo rendering:** use `src/components/Print.astro` for responsive sources, cropping, alt text, and loading priority. Photos retain their original colours in both themes.
 - **Navigation, email, social links:** `src/data/site.ts`.
 - **Colours, type, and spacing** are design tokens at the top of `src/styles/global.css`.
-- **Page copy:** edit the corresponding file in `src/pages/`. Event detail pages are generated from `EVENTS`.
+- **Page copy:** edit the corresponding file in `src/pages/`.
 - **Domain:** the GitHub Pages workflow reads the domain and base path from the repository's Pages settings. For other hosts, set `PAGES_SITE` to the site origin and `PAGES_BASE` to its path prefix (or `/`). Without those variables, builds use `https://www.bridgeaide.org` at `/`.
 
 ## Mailing-list sign-ups
@@ -72,7 +70,7 @@ To replace the form, update `subscribeFormUrl` in `src/data/site.ts` with the fu
 
 ### GitHub Pages (workflow included)
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push to `main` and daily at 06:17 UTC to refresh event listings. With JavaScript enabled, the site hides sign-up links and removes events from Upcoming at their start time. The Past Events archive and the experience with JavaScript disabled use the last successful build. The workflow also supports a manual run through **Actions → Deploy to GitHub Pages → Run workflow**. A push to another branch does not automatically deploy.
+`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`. The workflow also supports a manual run through **Actions → Deploy to GitHub Pages → Run workflow**. A push to another branch does not automatically deploy.
 
 1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 2. Push to `main`. The workflow reads the site's origin and base path using `actions/configure-pages`, then builds links, assets, metadata, and crawler files for that address. With the current settings, the site is served at [shankark2009.github.io/bridge-ai-dev/](https://shankark2009.github.io/bridge-ai-dev/).
@@ -87,7 +85,7 @@ PAGES_SITE=https://shankark2009.github.io PAGES_BASE=/bridge-ai-dev npm run prev
 
 ### Other hosts
 
-For a static host, use build command `npm run build` and output directory `dist`. Configure Node.js to satisfy `package.json`. The build uses `.html` files with extensionless navigation links; verify direct visits to `/about` and `/event-details/workshop-intro-to-numpy` on the chosen host, along with its handling of `404.html`.
+For a static host, use build command `npm run build` and output directory `dist`. Configure Node.js to satisfy `package.json`. The build uses `.html` files with extensionless navigation links; verify direct visits to `/about` and `/team` on the chosen host, along with its handling of `404.html`.
 
 ## Moving the domain off Wix
 
