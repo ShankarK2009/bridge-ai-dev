@@ -25,7 +25,6 @@ const universities = [
   aria-labelledby="guest-universities-title"
   aria-roledescription="carousel"
   data-university-carousel
-  data-university-autoplay={!featured ? '' : undefined}
 >
   <div class="guest-universities__frame">
     <div class="guest-universities__header">
@@ -155,7 +154,7 @@ const universities = [
     motion.addEventListener('change', () => {
       if (motion.matches) setPlaying(false);
     });
-    setPlaying(carousel.hasAttribute('data-university-autoplay') && !motion.matches);
+    setPlaying(!motion.matches);
     controls.hidden = false;
   }
 </script>
